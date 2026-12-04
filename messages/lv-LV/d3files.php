@@ -62,7 +62,7 @@ return [
     'User ID' => 'Lietotāja ID',
     'You don\'t have access to parent record' => 'Tev nav pieejas tiesību šim ierakstam',
     'Upload file' => 'Augšupielādēt failu',
-    'Unexpected upload error! Code: $1' => 'Neparadzēta augšupielādes kļūda! Kods: $1',
+    'Unexpected upload error! Code: {0}' => 'Neparadzēta augšupielādes kļūda! Kods: {0}',
     'The uploaded file exceeds the upload_max_filesize directive in php.ini' => 'Faila izmērs pārsniedz atļauto',
     //'The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form' => 'Faila izmērs pārsniedz norādīto HTML formā',
     'The uploaded file was only partially uploaded' => 'Fails tika daļēji augšuplādēts',

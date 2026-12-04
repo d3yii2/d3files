@@ -136,14 +136,14 @@ class FileHandler
         $dir = dirname($filePath);
         FileHelper::createDirectory($dir);
 
-        $errorCode = is_array($_FILES['upload_file']['error'])
+        $errorCode = (int) (is_array($_FILES['upload_file']['error'])
             ? $_FILES['upload_file']['error'][0]
-            : $_FILES['upload_file']['error'];
+            : $_FILES['upload_file']['error']);
 
-        if ($errorMsg = $this->getUploadError((int) $errorCode)) {
-            $userMsg = in_array($errorCode, ['1', '3', '4'], true)
+        if ($errorMsg = $this->getUploadError($errorCode)) {
+            $userMsg = in_array($errorCode, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_PARTIAL, UPLOAD_ERR_NO_FILE], true)
                 ? Yii::t('d3files', $errorMsg)
-                : Yii::t('d3files', 'Unexpected upload error! Code: $1', [$errorCode]);
+                : Yii::t('d3files', 'Unexpected upload error! Code: {0}', [$errorCode]);
             throw new HttpException(406, $userMsg);
         }
 
@@ -182,7 +182,7 @@ class FileHandler
             8 => 'A PHP extension stopped the file upload.',
         ];
 
-        return $errors[$state];
+        return $errors[$state] ?? 'Unknown upload error';
     }
 
     /**

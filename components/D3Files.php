@@ -180,7 +180,7 @@ class D3Files extends Component
             }
         }
 
-        return Yii::$app->getModule('d3files')->fileTypes ?? FileHandler::FILE_TYPES;
+        return (Yii::$app->getModule('d3files')->fileTypes ?? '') ?: FileHandler::FILE_TYPES;
     }
 
     /**

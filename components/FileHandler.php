@@ -115,7 +115,7 @@ class FileHandler
             return $modelFileTypes;
         }
 
-        return $options['file_types'] ?? Yii::$app->getModule('d3files')->fileTypes ?? self::FILE_TYPES;
+        return ($options['file_types'] ?? Yii::$app->getModule('d3files')->fileTypes ?? '') ?: self::FILE_TYPES;
     }
 
     /**

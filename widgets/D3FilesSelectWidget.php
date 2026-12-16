@@ -32,6 +32,7 @@ class D3FilesSelectWidget extends D3FilesWidget
         $params = [
             'fileList' => $this->fileList,
             'form' => $this->form,
+            'model' => $this->model,
         ];
         return array_merge(
             parent::getViewParams(),
